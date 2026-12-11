@@ -1,49 +1,94 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Sudoku Game</title>
 
     <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        #game {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #status {
+            color: #aaa;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+    </style>
 </head>
 
 <body>
-<h2>Sudoku Game</h2>
-<p id="status">Starting...</p>
+
+<h1>Sudoku Game</h1>
+
+<p id="status">Starting game...</p>
+
+<div id="game"></div>
 
 <script type="module">
+
     const status = document.getElementById("status");
 
     try {
-        status.textContent = "Initializing Java 21...";
 
-        console.log("Step 1: Initializing CheerpJ");
+        status.textContent = "Loading Sudoku Game...";
 
         await cheerpjInit({
-            version: 21,
-            enableDebug: true
+            version: 21
         });
 
-        console.log("Step 2: CheerpJ initialized");
-        status.textContent = "Java initialized. Starting game...";
+        cheerpjCreateDisplay(1000, 750, document.getElementById("game"));
 
-        cheerpjCreateDisplay(1000, 750);
+        status.style.display = "none";
 
-        console.log("Step 3: Starting SudokuGame.jar");
-
-        const exitCode = await cheerpjRunJar(
+        await cheerpjRunJar(
             "/app/SudokuGame/SudokuGame.jar"
         );
 
-        console.log("Application exit code:", exitCode);
-        status.textContent = "Application exited: " + exitCode;
-
     } catch (error) {
-        console.error("CheerpJ Error:", error);
-        status.textContent = "ERROR: " + error.message;
+
+        console.error("Game Error:", error);
+
+        status.textContent = "Unable to load Sudoku Game.";
+
     }
+
 </script>
+
 </body>
 </html>
