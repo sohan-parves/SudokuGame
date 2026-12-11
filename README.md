@@ -10,9 +10,13 @@ A dark-themed Sudoku application featuring randomized puzzles, keyboard controls
 [![GUI](https://img.shields.io/badge/GUI-Java%20Swing-blue)](https://docs.oracle.com/javase/tutorial/uiswing/)
 [![Platform](https://img.shields.io/badge/Platform-Desktop-lightgrey)](#)
 
-</div>
 
+## 🎮 Live Demo
+
+[Play Sudoku Game](https://sohan-parves.github.io/SudokuGame/)
 ---
+
+</div>
 
 ## 📸 Screenshots
 
