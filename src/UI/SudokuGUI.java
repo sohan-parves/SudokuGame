@@ -59,7 +59,7 @@ public class SudokuGUI {
 
         timerLabel = new JLabel("00:00");
         timerLabel.setFont(new Font("Arial", Font.BOLD, 22));
-        timerLabel.setForeground(TEXT_COLOR_MEDIUM);
+        timerLabel.setForeground(HIGHLIGHT_COLOR);
 
         JButton fullResetButton = new JButton("Full Reset");
         fullResetButton.addActionListener(e -> {
@@ -438,21 +438,21 @@ public class SudokuGUI {
         }
     }
 
-    private void loadPuzzle() {
-
-        board.setFixedValue(0, 0, 5);
-        board.setFixedValue(0, 1, 3);
-        board.setFixedValue(0, 4, 7);
-
-        board.setFixedValue(1, 0, 6);
-        board.setFixedValue(1, 3, 1);
-        board.setFixedValue(1, 4, 9);
-        board.setFixedValue(1, 5, 5);
-
-        board.setFixedValue(2, 1, 9);
-        board.setFixedValue(2, 2, 8);
-        board.setFixedValue(2, 7, 6);
-    }
+//    private void loadPuzzle() {
+//
+//        board.setFixedValue(0, 0, 5);
+//        board.setFixedValue(0, 1, 3);
+//        board.setFixedValue(0, 4, 7);
+//
+//        board.setFixedValue(1, 0, 6);
+//        board.setFixedValue(1, 3, 1);
+//        board.setFixedValue(1, 4, 9);
+//        board.setFixedValue(1, 5, 5);
+//
+//        board.setFixedValue(2, 1, 9);
+//        board.setFixedValue(2, 2, 8);
+//        board.setFixedValue(2, 7, 6);
+//    }
 
     private void startTimer(){
         timer = new Timer(1000, e -> {
