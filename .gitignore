@@ -6,6 +6,8 @@ out/
 
 .idea/
 *.iml
+build/
+manifest.txt
 
 ### Eclipse ###
 .apt_generated

@@ -25,14 +25,20 @@ public class SudokuGUI {
 
     static final Color BG_COLOR = new Color(16, 24, 39);
     static final Color CELL_COLOR = new Color(30, 41, 59);
-    static final Color SELECT_COLOR = new Color(37, 99, 235);
+    static final Color SELECT_COLOR = new Color(18, 70, 177);
     static final Color BORDER_COLOR = new Color(100, 116, 139);
+
     static final Color TEXT_COLOR = new Color(248, 250, 252);
-    static final Color TEXT_COLOR_MIDIAM = new Color(251, 191, 36);
-    static final Color ACCENT_COLOR = new Color(56, 189, 248);
+    static final Color TEXT_COLOR_MEDIUM = new Color(226, 232, 240);
+
+    static final Color ACCENT_COLOR = new Color(10, 137, 189);
     static final Color HIGHLIGHT_COLOR = new Color(51, 65, 85);
-    static final Color SAME_NUMBER_COLOR = new Color(23, 74, 99);
+    static final Color SAME_NUMBER_COLOR = new Color(18, 70, 177);
+
+    static final Color NUMBER_COLOR = new Color(251, 191, 36);
+
     static final Color COMPLETE_COLOR = new Color(52, 211, 153);
+    static final Color COMPLETE_TEXT_COLOR = new Color(255, 255, 255);
 
 
     public SudokuGUI(){
@@ -53,7 +59,7 @@ public class SudokuGUI {
 
         timerLabel = new JLabel("00:00");
         timerLabel.setFont(new Font("Arial", Font.BOLD, 22));
-        timerLabel.setForeground(HIGHLIGHT_COLOR);
+        timerLabel.setForeground(TEXT_COLOR_MEDIUM);
 
         JButton fullResetButton = new JButton("Full Reset");
         fullResetButton.addActionListener(e -> {
@@ -319,9 +325,17 @@ public class SudokuGUI {
 
     private void updateCellHighlights() {
 
+        // Reset all cells
         for (int i = 0; i < 9; i++) {
             for (int j = 0; j < 9; j++) {
+
                 cells[i][j].setBackground(CELL_COLOR);
+
+                if (board.isFixCells(i, j)) {
+                    cells[i][j].setForeground(NUMBER_COLOR);
+                } else {
+                    cells[i][j].setForeground(TEXT_COLOR);
+                }
             }
         }
 
@@ -329,22 +343,25 @@ public class SudokuGUI {
 
             String selectNumber = selectedCell.getText();
 
+            int startRow = (selectRow / 3) * 3;
+            int startCol = (selectCol / 3) * 3;
+
             for (int i = 0; i < 9; i++) {
                 for (int j = 0; j < 9; j++) {
 
-                    int startRow = (selectRow / 3) * 3;
-                    int startCol = (selectCol / 3) * 3;
-
+                    // Selected Row and Column
                     if (i == selectRow || j == selectCol) {
                         cells[i][j].setBackground(HIGHLIGHT_COLOR);
                     }
 
+                    // Selected 3x3 Box
                     if (i >= startRow && i < startRow + 3 &&
                             j >= startCol && j < startCol + 3) {
 
                         cells[i][j].setBackground(HIGHLIGHT_COLOR);
                     }
 
+                    // Same Number Highlight
                     if (!selectNumber.isEmpty() &&
                             cells[i][j].getText().equals(selectNumber)) {
 
@@ -354,26 +371,31 @@ public class SudokuGUI {
             }
         }
 
+        // Completed Rows
         for (int i = 0; i < 9; i++) {
 
             if (logic.isRowComplete(i)) {
 
                 for (int j = 0; j < 9; j++) {
                     cells[i][j].setBackground(COMPLETE_COLOR);
+                    cells[i][j].setForeground(COMPLETE_TEXT_COLOR);
                 }
             }
         }
 
+        // Completed Columns
         for (int j = 0; j < 9; j++) {
 
             if (logic.isColumnComplete(j)) {
 
                 for (int i = 0; i < 9; i++) {
                     cells[i][j].setBackground(COMPLETE_COLOR);
+                    cells[i][j].setForeground(COMPLETE_TEXT_COLOR);
                 }
             }
         }
 
+        // Completed 3x3 Boxes
         for (int row = 0; row < 9; row += 3) {
             for (int col = 0; col < 9; col += 3) {
 
@@ -383,12 +405,14 @@ public class SudokuGUI {
                         for (int j = col; j < col + 3; j++) {
 
                             cells[i][j].setBackground(COMPLETE_COLOR);
+                            cells[i][j].setForeground(COMPLETE_TEXT_COLOR);
                         }
                     }
                 }
             }
         }
 
+        // Selected Cell
         if (selectedCell != null) {
             selectedCell.setBackground(SELECT_COLOR);
         }
@@ -405,7 +429,7 @@ public class SudokuGUI {
                     cells[i][j].setText(String.valueOf(number));
 
                     if (board.isFixCells(i, j)){
-                        cells[i][j].setForeground(TEXT_COLOR_MIDIAM);
+                        cells[i][j].setForeground(NUMBER_COLOR);
                     }else {
                         cells[i][j].setForeground(TEXT_COLOR);
                     }
